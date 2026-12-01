@@ -1,0 +1,6 @@
+{
+  "name": "Kayseri Teknik Servis Veritabanı (OpenOffice Base)",
+  "description": "Kayseri Teknik Servis ve Bakım Kayıt Veritabanı için OpenOffice Base (.odb) ilişkisel şema, ER diyagramı, SQL sorgu laboratuvarı, form simülatörü, yönetim raporları ve LinkedIn portföy kiti.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
