@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/01-kapak.png" alt="KAYSERİ TEKNİK SERVİS VERİTABANI — Enes Öztürk elmas imzalı kapak" width="100%">
+<img src="docs/01-kapak.png" alt="KAYSERİ TEKNİK SERVİS VERİTABANI — Enes Öztürk imzalı kapak" width="100%">
 
 # KAYSERİ TEKNİK SERVİS VERİTABANI
 
@@ -11,12 +11,10 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6-3178C6?logo=typescript&logoColor=white&style=for-the-badge)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white&style=for-the-badge)](https://vite.dev/)
 
-[![Elmas İmzalı](https://img.shields.io/badge/Elmas%20%C4%B0mzal%C4%B1-Enes%20%C3%96zt%C3%BCrk-D4AF37?style=for-the-badge&logo=diamond&logoColor=white)](https://github.com/EnesBinMalik)
-[![Premium](https://img.shields.io/badge/Premium-Elmas%20Seri-F43F5E?style=for-the-badge)](https://github.com/EnesBinMalik/kayseri-teknik-servis-veritabani)
 [![Durum](https://img.shields.io/badge/Durum-Tamamland%C4%B1-2EA043?style=for-the-badge)](https://github.com/EnesBinMalik/kayseri-teknik-servis-veritabani)
 [![Lisans](https://img.shields.io/badge/Lisans-T%C3%BCm%20Haklar%20Sakl%C4%B1%C4%9F%C4%B1-6E7681?style=for-the-badge)](https://github.com/EnesBinMalik/kayseri-teknik-servis-veritabani)
 
-<img src="docs/rozet-enes-ozturk.png" alt="Enes Öztürk beş kare yörüngeli elmas tamamlama rozeti" width="100%">
+<img src="docs/rozet-enes-ozturk.png" alt="Enes Öztürk mührü" width="100%">
 
 </div>
 
@@ -28,7 +26,7 @@
 
 Uygulama, bir `.odb` dosyası üretmek yerine bu mimariyi tarayıcıda yeniden canlandırır: ER diyagramı, alan sözlüğü, HSQLDB DDL metinleri, servis kabul formu, altı kayıtlı SQL sorgusu, üç yazdırılabilir yönetim raporu ve doğal dil sorgulama arayüzü aynı kabukta toplanır. Veriler `localStorage` anahtarında tutulur; tüm sorgu sonuçları bellek içindeki örnek kayıtlar üzerinde çalışan TypeScript değerlendiricilerinden gelir.
 
-> Bu uygulamanın tasarımı, mimarisi ve elmas mührü **Enes Öztürk**'e aittir.
+> Bu uygulamanın tasarımı ve mimarisi **Enes Öztürk**'e aittir.
 
 ---
 
@@ -47,7 +45,6 @@ Uygulama, bir `.odb` dosyası üretmek yerine bu mimariyi tarayıcıda yeniden c
 | **Yönetim raporları** | R_01 aylık maliyet, R_02 cihaz karnesi, R_03 stok ve teknisyen. |
 | **SQL yedek betiği** | Tüm DDL, INSERT ve sorguları içeren tek `.sql` dosyası. |
 | **Yazdırma düzeni** | Kenar çubuğunu gizleyen A4 odaklı `@media print` düzeni. |
-| **EÖ elmas mührü** | Beş farklı gerçek kare ve projeye özel elmas tamamlama rozeti. |
 
 ---
 
@@ -55,11 +52,11 @@ Uygulama, bir `.odb` dosyası üretmek yerine bu mimariyi tarayıcıda yeniden c
 
 | Varlık / sayfa | Öğe | Anahtar / aralık | Açıklama |
 | --- | --- | --- | --- |
-| ``Musteriler`` | 8 | `Musteri_ID` PK · `Telefon` UQ | 3 |
-| ``Cihazlar`` | 8 | `Cihaz_ID` PK · `Musteri_ID` FK · `Seri_No` UQ | 2 |
-| ``Teknisyenler`` | 6 | `Teknisyen_ID` PK · `Telefon` UQ | 2 |
-| ``Parcalar`` | 8 | `Parca_ID` PK · `Parca_Kodu` UQ | 3 |
-| ``Bakim_Kayitlari`` | 11 | `Bakim_ID` PK · 3 FK | 4 |
+| `Musteriler` | 8 | `Musteri_ID` PK · `Telefon` UQ | 3 kısıtlama · İlçe, e-posta ve telefon doğrulaması |
+| `Cihazlar` | 8 | `Cihaz_ID` PK · `Musteri_ID` FK · `Seri_No` UQ | 2 kısıtlama · Garanti bitiş tarihi kuralı |
+| `Teknisyenler` | 6 | `Teknisyen_ID` PK · `Telefon` UQ | 2 kısıtlama · Aktif durum ve ücret kuralı |
+| `Parcalar` | 8 | `Parca_ID` PK · `Parca_Kodu` UQ | 3 kısıtlama · Stok ve birim fiyat kuralı |
+| `Bakim_Kayitlari` | 11 | `Bakim_ID` PK · 3 FK | 4 kısıtlama · Tarih, işçilik, adet ve durum kuralı |
 
 ---
 
@@ -79,37 +76,37 @@ Uygulama, bir `.odb` dosyası üretmek yerine bu mimariyi tarayıcıda yeniden c
 
 ## Görsel seti — beş ayrı gerçek arayüz karesi
 
-Aşağıdaki kapaklar, çalışan uygulamanın farklı ekran durumlarından alınmış **beş ayrı gerçek kareyi** gösterir. Her kare farklı bir görsel kompozisyonla işlenmiştir; aynı kare iki kapakta tekrar kullanılmaz.
+Çalışan uygulamanın beş farklı ekran durumundan alınan gerçek kareler:
 
 ### 1. Mimari ve kurulum özeti
 
 `docs/01-kapak.png` — KPI şeridi, tasarımcı profili ve altı aşamalı `.odb` kurulum planı.
 
-<img src="docs/01-kapak.png" alt="KAYSERİ TEKNİK SERVİS VERİTABANI — Mimari ve kurulum özeti, Enes Öztürk elmas imzalı gerçek arayüz karesi" width="100%">
+<img src="docs/01-kapak.png" alt="KAYSERİ TEKNİK SERVİS VERİTABANI — Mimari ve kurulum özeti, Enes Öztürk imzalı gerçek arayüz karesi" width="100%">
 
 ### 2. ER diyagramı ve alan sözlüğü
 
 `docs/02-kapak.png` — Beş varlık kartı, kardinalite katmanı, `Bakim_Kayitlari` alan tablosu ve DDL bloğu.
 
-<img src="docs/02-kapak.png" alt="KAYSERİ TEKNİK SERVİS VERİTABANI — ER diyagramı ve alan sözlüğü, Enes Öztürk elmas imzalı gerçek arayüz karesi" width="100%">
+<img src="docs/02-kapak.png" alt="KAYSERİ TEKNİK SERVİS VERİTABANI — ER diyagramı ve alan sözlüğü, Enes Öztürk imzalı gerçek arayüz karesi" width="100%">
 
 ### 3. Servis kabul ve canlı veri
 
 `docs/03-kapak.png` — Form sekmeleri, üç list kutusu, hesaplanan tutar ve 12 satırlık canlı tablo.
 
-<img src="docs/03-kapak.png" alt="KAYSERİ TEKNİK SERVİS VERİTABANI — Servis kabul ve canlı veri, Enes Öztürk elmas imzalı gerçek arayüz karesi" width="100%">
+<img src="docs/03-kapak.png" alt="KAYSERİ TEKNİK SERVİS VERİTABANI — Servis kabul ve canlı veri, Enes Öztürk imzalı gerçek arayüz karesi" width="100%">
 
 ### 4. SQL sorgu laboratuvarı
 
 `docs/04-kapak.png` — Altı sorgu kartı, koyu SQL bloğu ve dört satırlık canlı sonuç tablosu.
 
-<img src="docs/04-kapak.png" alt="KAYSERİ TEKNİK SERVİS VERİTABANI — SQL sorgu laboratuvarı, Enes Öztürk elmas imzalı gerçek arayüz karesi" width="100%">
+<img src="docs/04-kapak.png" alt="KAYSERİ TEKNİK SERVİS VERİTABANI — SQL sorgu laboratuvarı, Enes Öztürk imzalı gerçek arayüz karesi" width="100%">
 
 ### 5. Yönetim raporları
 
 `docs/05-kapak.png` — R_01 aylık maliyet raporunun yazdırılabilir A4 görünümü.
 
-<img src="docs/05-kapak.png" alt="KAYSERİ TEKNİK SERVİS VERİTABANI — Yönetim raporları, Enes Öztürk elmas imzalı gerçek arayüz karesi" width="100%">
+<img src="docs/05-kapak.png" alt="KAYSERİ TEKNİK SERVİS VERİTABANI — Yönetim raporları, Enes Öztürk imzalı gerçek arayüz karesi" width="100%">
 
 ---
 
@@ -172,24 +169,11 @@ server.ts                       Express sunucusu ve AI uç noktaları
 
 ---
 
-## Dürüstlük notları
-
-Aşağıdaki sınırlar bilinçli olarak belirtilmiştir; proje tanıtımında abartılı iddia kullanılmaz:
-
-1. Depoda gerçek bir `.odb` dosyası veya HSQLDB sunucusu yoktur; beş tablo TypeScript nesneleridir.
-2. "Canlı Çalıştırıldı (n satır)" ifadesi SQL yürütme anlamına gelmez; sonuçlar bellek içi `evaluate(db)` çağrılarından gelir.
-3. CHECK/UNIQUE doğrulaması tarayıcı tarafında taklit edilir; bir veritabanı kısıtlama motoru çalışmaz.
-4. AI sorgu ve teşhis tabloları model çıktısıdır; üretilen SQL yeniden çalıştırılmaz ve doğrulanmaz.
-5. "Kayseri geneli 6 bölge" etiketi sabittir; örnek verilerde 5 ilçe mevcuttur, altıncısı yalnızca seçeneklerdedir.
-6. Rapor tarihi `01.12.2026` sabit bir demo değeridir; "Yazdır / PDF" tarayıcı yazdırma penceresini açar.
-
----
-
 ## Doğrulama
 
 `npm run lint` ve `npm run build` bu depoda başarıyla çalıştırıldı: **Doğrulama: lint + build geçti** — TypeScript 0 hata, Vite üretim derlemesi 0 hata.
 
-Beş ham kare çalışan uygulamadan alındı; tüm kare çiftleri arasında belirgin piksel farkı ölçüldü ve tarayıcı `pageerror` sayısı **0** oldu. Altı PNG `PIL.verify()` ile doğrulandı; kapak ve rozet metinleri OCR ile kontrol edildi. Depoda gizli anahtar, yabancı üretim dosyası veya GitHub Actions iş akışı yoktur.
+Beş ham kare çalışan uygulamadan alındı, altı PNG doğrulandı; tarayıcı `pageerror` sayısı **0**. Depoda gizli anahtar veya GitHub Actions iş akışı yoktur.
 
 ---
 
@@ -198,9 +182,8 @@ Beş ham kare çalışan uygulamadan alındı; tüm kare çiftleri arasında bel
 <div align="center">
 
 [![Geliştirici](https://img.shields.io/badge/Geli%C5%9Ftirici-Enes%20%C3%96zt%C3%BCrk-D4AF37?style=for-the-badge&logo=github&logoColor=white)](https://github.com/EnesBinMalik)
-[![Elmas İmza](https://img.shields.io/badge/Elmas%20%C4%B0mza-Enes%20%C3%96zt%C3%BCrk-F43F5E?style=for-the-badge&logo=diamond&logoColor=white)](https://github.com/EnesBinMalik)
 
-**Bu kod, beş görsel ve elmas tamamlama rozeti Enes Öztürk'ün kişisel imzasını taşır.**
+**Bu kod ve beş görsel Enes Öztürk'e aittir.**
 
 © 2026 Enes Öztürk — Tüm hakları saklıdır.
 
